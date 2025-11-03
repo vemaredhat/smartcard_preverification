@@ -1,0 +1,26 @@
+first we have to setup idm_ci conatiers
+>>>>podman --runtime /usr/bin/crun run --name idm_ci_8.4 -it     -v /home/vkudumal/idm-continer/idm-ci/tews:/home/jenkins/tews:Z     -v /home/vkudumal/.config/openstack/clouds.yaml:/root/.config/openstack/clouds.yaml:Z     quay.io/idmops/idm-ci:latest /bin/bash
+after installation 
+>>> podman stat idm_(name)
+>>> cd/home/jenlins/tews/smartcard_test
+we have to run this command
+te ipa------------------ --upto prep
+and there is a pytest-- files if we want we can chnage version
+and login client
+>>>> podman exec -it idm_(name) /bin/bash
+
+and inside conatiners we can go like cd/ipa/automate
+and run this >>>  pytest -vsx \
+  --no_ad \
+  --pdb \
+  --cardtype='virtcacard' \
+  --multihost-config=/home/jenkins/tews/smartcard_test/config/pytest-multihost-config.yaml \
+  -m 'tier1_2 and not ad' test_4001_misc.py::TestSssdSoftFailOCSP::test_0004
+
+
+
+after sucessfully completed pre-verifiacton we have to check versions in client
+>> rpm -q sssd
+>> grep ipa-ca /etc/hosts
+>> cat /etc/sssd/conf.d/sssd_ocsp.conf
+>> 
